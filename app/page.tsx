@@ -1,37 +1,46 @@
-import Header from "./components/Header";
-import HeroSection from "./components/HeroSection";
-import DemoSection from "./components/DemoSection";
-import GallerySection from "./components/GallerySection";
-import DomainSection from "./components/DomainSection";
-import MilestonesSection from "./components/MilestonesSection";
-import DocumentsSection from "./components/DocumentsSection";
-import PresentationsSection from "./components/PresentationsSection";
-import AboutSection from "./components/AboutSection";
-import ContactSection from "./components/ContactSection";
-import Footer from "./components/Footer";
-import ContributionsSection from "./components/ContributionsSection";
-import ReferencesSection from "./components/ReferencesSection";
-import PublicationsSection from "./components/PublicationsSection";
+
+import Site from "@/components/site";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rovaforge.com/#organization",
+      name: "RovaForge",
+      legalName: "ROVAFORGE (PRIVATE) LIMITED",
+      url: "https://rovaforge.com",
+      logo: "https://rovaforge.com/images/arf-light.png",
+      email: "rovaforge@gmail.com",
+      telephone: "+94726934516",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rovaforge.com/#website",
+      name: "RovaForge",
+      alternateName: [
+        "RovaForge (Private) Limited",
+        "rovaforge.com",
+      ],
+      url: "https://rovaforge.com/",
+      publisher: {
+        "@id": "https://rovaforge.com/#organization",
+      },
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <main>
-        <HeroSection />
-        <DemoSection />
-        <PublicationsSection />
-        <GallerySection />
-        <DomainSection />
-        {/* <MilestonesSection /> */}
-        {/* <DocumentsSection /> */}
-        {/* <PresentationsSection /> */}
-        <ContributionsSection />
-        <AboutSection />
-        <ContactSection />
-        <ReferencesSection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <Site />
+    </>
   );
 }
